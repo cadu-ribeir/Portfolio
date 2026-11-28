@@ -10,9 +10,13 @@
  *       https://usuario.github.io/             (user page)
  *       domínio próprio, ou abrindo dist/index.html direto no navegador.
  *  3. Copia src/public/** para a raiz de dist/ (css, js, assets...).
- *  4. Cria dist/.nojekyll e valida se todo arquivo local referenciado existe.
+ *  4. Junta os @import locais do CSS em UM arquivo (menos requisições e sem
+ *     cadeia de dependências que possa falhar) e versiona css/js com hash
+ *     (css/main.css?v=ab12cd34), evitando CSS antigo preso em cache.
+ *  5. Cria dist/.nojekyll e valida se todo arquivo local referenciado existe.
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ejs from "ejs";
@@ -78,11 +82,31 @@ function getRootPrefix(outRelPath) {
   return "../".repeat(depth);
 }
 
+/** Hash curto do conteúdo de dist/<p> (só para .css e .js). */
+const versionCache = new Map();
+function versionOf(p) {
+  if (!/\.(css|js)$/i.test(p)) return "";
+  if (!versionCache.has(p)) {
+    const file = path.join(DIST_DIR, p);
+    versionCache.set(
+      p,
+      fs.existsSync(file)
+        ? crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 8)
+        : ""
+    );
+  }
+  const v = versionCache.get(p);
+  return v ? `?v=${v}` : "";
+}
+
 function makeHelpers(outRelPath) {
   const prefix = getRootPrefix(outRelPath);
   return {
-    // asset('css/main.css') -> "css/main.css" ou "../css/main.css"
-    asset: (p = "") => prefix + String(p).replace(/^\/+/, ""),
+    // asset('css/main.css') -> "css/main.css?v=ab12cd34" ou "../css/main.css?v=ab12cd34"
+    asset: (p = "") => {
+      const clean = String(p).replace(/^\/+/, "");
+      return prefix + clean + versionOf(clean);
+    },
     // url('projetos') -> "projetos.html" | url() -> "index.html" (ou "./" na raiz)
     url: (p = "") => {
       const clean = String(p).replace(/^\/+|\.html$/g, "");
@@ -139,6 +163,57 @@ function copyPublic() {
   console.log("  estático src/public/** -> dist/");
 }
 
+/* ---------- CSS: junta os @import locais em um único arquivo ---------- */
+
+const IMPORT_RE = /@import\s+(?:url\(\s*)?["']?([^"')\s;]+)["']?\s*\)?[^;]*;/gi;
+const URL_RE = /url\(\s*(["']?)([^"')]+)\1\s*\)/gi;
+
+/** Reescreve url(...) relativas para continuarem válidas depois que o CSS muda de pasta. */
+function rewriteUrls(css, fromDir, toDir) {
+  return css.replace(URL_RE, (full, quote, ref) => {
+    if (EXTERNAL.test(ref.trim())) return full;
+    const abs = path.resolve(fromDir, ref.trim());
+    return `url(${quote}${toPosix(path.relative(toDir, abs))}${quote})`;
+  });
+}
+
+function inlineImports(file, rootDir, remote, inlined, seen = new Set()) {
+  if (seen.has(file)) return "";
+  seen.add(file);
+  const css = fs.readFileSync(file, "utf-8");
+
+  return css.replace(IMPORT_RE, (full, ref) => {
+    if (EXTERNAL.test(ref)) {
+      remote.push(full.trim()); // @import remoto precisa ficar no topo do arquivo
+      return "";
+    }
+    const target = path.resolve(path.dirname(file), ref);
+    if (!fs.existsSync(target)) {
+      console.warn(`  aviso: @import não encontrado: ${toPosix(path.relative(DIST_DIR, target))}`);
+      return full;
+    }
+    inlined.add(target);
+    const nested = inlineImports(target, rootDir, remote, inlined, seen);
+    return `\n/* ${toPosix(path.relative(DIST_DIR, target))} */\n` + rewriteUrls(nested, path.dirname(target), rootDir);
+  });
+}
+
+function bundleCss() {
+  const entry = path.join(DIST_DIR, "css", "main.css");
+  if (!fs.existsSync(entry)) return;
+
+  const remote = [];
+  const inlined = new Set();
+  const body = inlineImports(entry, path.dirname(entry), remote, inlined);
+  fs.writeFileSync(entry, [...new Set(remote), body].join("\n"), "utf-8");
+
+  for (const file of inlined) fs.rmSync(file, { force: true });
+  for (const dir of new Set([...inlined].map((f) => path.dirname(f)))) {
+    if (fs.existsSync(dir) && fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+  }
+  console.log(`  css      main.css + ${inlined.size} @import(s) -> dist/css/main.css`);
+}
+
 /* ---------- Validação: todo arquivo local referenciado precisa existir ---------- */
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i; // http:, https:, mailto:, data:, //cdn, #ancora
@@ -190,8 +265,11 @@ async function build() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
   const data = loadDataFiles(DATA_DIR);
-  await renderPages(data);
+
+  // Estáticos primeiro: o hash de versão dos css/js precisa existir antes de renderizar o HTML.
   copyPublic();
+  bundleCss();
+  await renderPages(data);
 
   // Impede o Jekyll do GitHub Pages de ignorar/alterar arquivos
   fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "");
