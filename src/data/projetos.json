@@ -1,0 +1,25 @@
+{
+  "label": "PROJETOS",
+  "intro": "Sistemas que desenvolvi ao longo da minha atuação profissional.",
+  "notice": "Estes projetos foram desenvolvidos no meu trabalho atual, na TDP Sistemas de Informação. Por isso, o código e os detalhes internos não são públicos.",
+  "items": [
+    {
+      "title": "Sistema de Agendamento",
+      "icon": "bi-calendar-check",
+      "description": "Sistema para gerenciamento de agendamentos.",
+      "tags": ["Liderança do desenvolvimento", "Projeto profissional"]
+    },
+    {
+      "title": "Sistema de Checklist",
+      "icon": "bi-list-check",
+      "description": "Sistema para criação e acompanhamento de checklists.",
+      "tags": ["Liderança do desenvolvimento", "Projeto profissional"]
+    },
+    {
+      "title": "Sistema de Cursos",
+      "icon": "bi-mortarboard",
+      "description": "Plataforma voltada para cursos.",
+      "tags": ["Liderança do desenvolvimento", "Projeto profissional"]
+    }
+  ]
+}

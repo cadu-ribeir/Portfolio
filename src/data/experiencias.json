@@ -1,0 +1,17 @@
+{
+  "label": "TRAJETÓRIA PROFISSIONAL",
+  "intro": "Minha atuação no desenvolvimento de sistemas e as tecnologias com as quais trabalho no dia a dia.",
+  "items": [
+    {
+      "role": "Programador Full Stack",
+      "company": "TDP Sistemas de Informação",
+      "period": "Atualmente",
+      "current": true,
+      "highlights": [
+        "Liderei o desenvolvimento de sistemas de Agendamento, Checklist e Cursos.",
+        "Manutenção de ERPs e PDVs."
+      ],
+      "stack": ["JavaScript", "TypeScript", "React", "PostgreSQL"]
+    }
+  ]
+}

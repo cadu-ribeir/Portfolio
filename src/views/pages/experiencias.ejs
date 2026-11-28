@@ -1,0 +1,47 @@
+<%- include('../components/page-header', {
+    label: experiencias.label,
+    heading: site.pages.experiencias,
+    lead: experiencias.intro
+}) %>
+
+<section class="content-section">
+    <div class="container">
+        <div class="timeline">
+
+            <% experiencias.items.forEach((item) => { %>
+                <article class="timeline-item <%= item.current ? 'is-current' : '' %>">
+                    <span class="timeline-dot"></span>
+
+                    <div class="timeline-card">
+                        <span class="timeline-period">
+                            <i class="bi bi-calendar3"></i>
+                            <%= item.period %>
+                        </span>
+
+                        <h2 class="timeline-title"><%= item.role %></h2>
+
+                        <p class="timeline-subtitle">
+                            <i class="bi bi-building"></i>
+                            <%= item.company %>
+                        </p>
+
+                        <ul class="timeline-list">
+                            <% item.highlights.forEach((text) => { %>
+                                <li><%= text %></li>
+                            <% }) %>
+                        </ul>
+
+                        <% if (item.stack && item.stack.length) { %>
+                            <div class="tag-list">
+                                <% item.stack.forEach((tech) => { %>
+                                    <span class="tag"><%= tech %></span>
+                                <% }) %>
+                            </div>
+                        <% } %>
+                    </div>
+                </article>
+            <% }) %>
+
+        </div>
+    </div>
+</section>

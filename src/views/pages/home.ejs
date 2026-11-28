@@ -58,6 +58,11 @@
                         LinkedIn
                     </a>
 
+                    <a href="mailto:<%= profile.email %>">
+                        <i class="bi bi-envelope"></i>
+                        E-mail
+                    </a>
+
                     <span>
                         <i class="bi bi-geo-alt"></i>
                         <%= profile.location %>
@@ -75,7 +80,7 @@
                     <div class="profile-decoration"></div>
 
                     <img
-                        src="<%= asset('assets/images/profile/profile.jpg') %>"
+                        src="<%= asset('assets/images/profile/profile.png') %>"
                         alt="Foto de perfil de <%= profile.name %>"
                         class="profile-image"
                     >

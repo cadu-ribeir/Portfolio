@@ -1,0 +1,44 @@
+<%- include('../components/page-header', {
+    label: projetos.label,
+    heading: site.pages.projetos,
+    lead: projetos.intro
+}) %>
+
+<section class="content-section">
+    <div class="container">
+
+        <% if (projetos.notice) { %>
+            <div class="notice">
+                <i class="bi bi-info-circle"></i>
+                <p><%= projetos.notice %></p>
+            </div>
+        <% } %>
+
+        <div class="row g-4">
+            <% projetos.items.forEach((project) => { %>
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <i class="bi <%= project.icon %>"></i>
+                        <h3><%= project.title %></h3>
+                        <p><%= project.description %></p>
+
+                        <% if (project.tags && project.tags.length) { %>
+                            <div class="tag-list">
+                                <% project.tags.forEach((tag) => { %>
+                                    <span class="tag"><%= tag %></span>
+                                <% }) %>
+                            </div>
+                        <% } %>
+
+                        <% if (project.link) { %>
+                            <a class="d-inline-block mt-3" href="<%= project.link %>" target="_blank" rel="noopener noreferrer">
+                                Ver projeto →
+                            </a>
+                        <% } %>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+    </div>
+</section>

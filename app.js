@@ -2,10 +2,21 @@
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const path = require('path');
+const fs = require('fs');
 
 const webRoutes = require('./src/routes/web');
-const profile = require('./src/data/profile.json');
-const site = require('./src/data/site.json');
+
+// Carrega todo src/data/*.json (profile, site, experiencias, ...) como variáveis das views.
+// O build.mjs faz exatamente o mesmo, então dev e site publicado usam os mesmos dados.
+const dataDir = path.join(__dirname, 'src/data');
+const data = {};
+for (const file of fs.readdirSync(dataDir)) {
+    if (file.endsWith('.json')) {
+        data[path.basename(file, '.json')] = JSON.parse(
+            fs.readFileSync(path.join(dataDir, file), 'utf-8')
+        );
+    }
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,8 +39,7 @@ app.use(express.json());
 // Variáveis e helpers disponíveis em todas as views.
 // No build estático (build.mjs) os mesmos helpers existem, mas geram caminhos relativos.
 app.use((req, res, next) => {
-    res.locals.profile = profile;
-    res.locals.site = site;
+    Object.assign(res.locals, data);
     res.locals.asset = (p) => '/' + p;      // asset('css/main.css') -> /css/main.css
     res.locals.url = (p = '') => '/' + p;   // url('projetos')      -> /projetos
     next();

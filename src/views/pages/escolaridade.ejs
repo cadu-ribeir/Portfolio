@@ -1,0 +1,42 @@
+<%- include('../components/page-header', {
+    label: escolaridade.label,
+    heading: site.pages.escolaridade,
+    lead: escolaridade.intro
+}) %>
+
+<section class="content-section">
+    <div class="container">
+        <div class="timeline">
+
+            <% escolaridade.items.forEach((item) => { %>
+                <article class="timeline-item <%= item.current ? 'is-current' : '' %>">
+                    <span class="timeline-dot"></span>
+
+                    <div class="timeline-card">
+                        <div class="timeline-meta">
+                            <span class="timeline-period">
+                                <i class="bi bi-calendar3"></i>
+                                <%= item.period %>
+                            </span>
+                            <span class="status-badge <%= item.current ? 'status-active' : '' %>">
+                                <%= item.status %>
+                            </span>
+                        </div>
+
+                        <h2 class="timeline-title"><%= item.course %></h2>
+
+                        <p class="timeline-subtitle">
+                            <i class="bi bi-bank"></i>
+                            <%= item.institution %> · <%= item.level %>
+                        </p>
+
+                        <% if (item.details) { %>
+                            <p class="timeline-text"><%= item.details %></p>
+                        <% } %>
+                    </div>
+                </article>
+            <% }) %>
+
+        </div>
+    </div>
+</section>

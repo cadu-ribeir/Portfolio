@@ -131,6 +131,7 @@
     width: 300px;
     height: 350px;
     object-fit: cover;
+    object-position: center top;
     border-radius: 25px;
     border: 3px solid rgba(99, 102, 241, 0.4);
     background: var(--color-surface);

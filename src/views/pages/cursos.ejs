@@ -1,0 +1,44 @@
+<%- include('../components/page-header', {
+    label: cursos.label,
+    heading: site.pages.cursos,
+    lead: cursos.intro
+}) %>
+
+<section class="content-section">
+    <div class="container">
+
+        <% if (cursos.items.length === 0) { %>
+
+            <div class="empty-state">
+                <i class="bi bi-hourglass-split"></i>
+                <h2>Em breve</h2>
+                <p>Estou organizando meus cursos e certificações. Volte em breve!</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="row g-4">
+                <% cursos.items.forEach((curso) => { %>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="info-card">
+                            <i class="bi bi-award"></i>
+                            <h3><%= curso.name %></h3>
+                            <p>
+                                <%= curso.institution %>
+                                <% if (curso.year) { %> · <%= curso.year %><% } %>
+                                <% if (curso.hours) { %> · <%= curso.hours %>h<% } %>
+                            </p>
+                            <% if (curso.link) { %>
+                                <a href="<%= curso.link %>" target="_blank" rel="noopener noreferrer">
+                                    Ver certificado →
+                                </a>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+
+        <% } %>
+
+    </div>
+</section>

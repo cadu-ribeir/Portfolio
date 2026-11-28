@@ -1,0 +1,34 @@
+{
+  "label": "COMPETÊNCIAS",
+  "intro": "As tecnologias e habilidades que utilizo no meu dia a dia profissional.",
+  "groups": [
+    {
+      "title": "Domínio principal",
+      "text": "Tecnologias com as quais trabalho diariamente.",
+      "items": [
+        { "name": "JavaScript", "icon": "bi-filetype-js", "level": "Intermediário (pleno)" },
+        { "name": "TypeScript", "icon": "bi-filetype-tsx", "level": "Intermediário (pleno)" },
+        { "name": "React", "icon": "bi-filetype-jsx", "level": "Intermediário (pleno)" },
+        { "name": "PostgreSQL", "icon": "bi-database", "level": "Intermediário (pleno)" },
+        { "name": "Tailwind CSS", "icon": "bi-wind", "level": "Intermediário (pleno)" }
+      ]
+    },
+    {
+      "title": "Outras experiências",
+      "text": "Tecnologias com as quais já trabalhei.",
+      "items": [
+        { "name": "C#", "icon": "bi-filetype-cs", "level": "Curso técnico" },
+        { "name": "PHP", "icon": "bi-filetype-php", "level": "Curso técnico" },
+        { "name": "Delphi", "icon": "bi-code-slash", "level": "Trabalho atual" }
+      ]
+    },
+    {
+      "title": "Idiomas e soft skills",
+      "text": "Habilidades que complementam a parte técnica.",
+      "items": [
+        { "name": "Inglês", "icon": "bi-translate", "level": "Básico-alto a intermediário" },
+        { "name": "Comunicação", "icon": "bi-chat-dots", "level": "Boa comunicação e expressão no ambiente de trabalho" }
+      ]
+    }
+  ]
+}
