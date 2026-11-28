@@ -31,12 +31,12 @@
 
                 <div class="hero-actions">
 
-                    <a href="/projetos" class="btn btn-primary-custom">
+                    <a href="<%= url('projetos') %>" class="btn btn-primary-custom">
                         <i class="bi bi-folder2-open me-2"></i>
                         Ver projetos
                     </a>
 
-                    <a href="/experiencias" class="btn btn-outline-custom">
+                    <a href="<%= url('experiencias') %>" class="btn btn-outline-custom">
                         Conhecer minha trajetória
                     </a>
 
@@ -75,7 +75,7 @@
                     <div class="profile-decoration"></div>
 
                     <img
-                        src="/assets/images/profile/profile.jpg"
+                        src="<%= asset('assets/images/profile/profile.jpg') %>"
                         alt="Foto de perfil de <%= profile.name %>"
                         class="profile-image"
                     >
@@ -123,7 +123,7 @@
                         Conheça minha trajetória acadêmica e
                         minha formação na área de tecnologia.
                     </p>
-                    <a href="/escolaridade">Saiba mais →</a>
+                    <a href="<%= url('escolaridade') %>">Saiba mais →</a>
                 </div>
             </div>
 
@@ -135,7 +135,7 @@
                         Explore minhas competências técnicas,
                         ferramentas e conhecimentos.
                     </p>
-                    <a href="/habilidades">Saiba mais →</a>
+                    <a href="<%= url('habilidades') %>">Saiba mais →</a>
                 </div>
             </div>
 
@@ -147,7 +147,7 @@
                         Veja aplicações e soluções que desenvolvi
                         durante minha jornada.
                     </p>
-                    <a href="/projetos">Saiba mais →</a>
+                    <a href="<%= url('projetos') %>">Saiba mais →</a>
                 </div>
             </div>
 

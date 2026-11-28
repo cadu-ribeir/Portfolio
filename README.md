@@ -52,13 +52,21 @@ text
 http://localhost:3000
 
 Certifique-se de que o script start esteja configurado no package.json, apontando para o arquivo app.js.
+
 🎯 Objetivos do projeto
-Desenvolver um portfólio pessoal e profissional.
-Aplicar conceitos de HTML, CSS e Bootstrap.
-Trabalhar com templates dinâmicos utilizando EJS.
-Implementar componentes reutilizáveis.
-Organizar o código seguindo boas práticas de desenvolvimento.
-Desenvolver uma interface responsiva e intuitiva.
+
+1. Desenvolver um portfólio pessoal e profissional.
+
+2. Aplicar conceitos de HTML, CSS e Bootstrap.
+
+3. Trabalhar com templates dinâmicos utilizando EJS.
+
+4. Implementar componentes reutilizáveis.
+
+5. Organizar o código seguindo boas práticas de desenvolvimento.
+
+6. Desenvolver uma interface responsiva e intuitiva.
+
 📌 Status do projeto
 
 🚧 Em desenvolvimento.

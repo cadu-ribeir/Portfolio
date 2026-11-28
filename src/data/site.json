@@ -1,0 +1,11 @@
+{
+  "name": "Meu Portfólio",
+  "pages": {
+    "home": "Início",
+    "experiencias": "Experiências",
+    "escolaridade": "Escolaridade",
+    "cursos": "Cursos",
+    "habilidades": "Habilidades",
+    "projetos": "Projetos"
+  }
+}
